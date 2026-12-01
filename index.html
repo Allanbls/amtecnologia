@@ -1711,7 +1711,7 @@ window.amGA=(function(){var on=false;
     <p class="sub">Coloca o seu nome e o seu e-mail para ver como eu posso trabalhar com a sua equipe.</p>
     <form id="agForm" novalidate>
       <label class="field"><span>Seu nome</span><input id="agName" name="nome" type="text" autocomplete="name" placeholder="Ex.: Mariana, da Agência Alfa" required minlength="2" maxlength="80" spellcheck="false"></label>
-      <label class="field"><span>Seu e-mail</span><input id="agMail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@agencia.com.br" required maxlength="120" spellcheck="false" autocapitalize="off"><input id="agHp" name="am_hp_9x" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></label>
+      <label class="field"><span>Seu e-mail</span><input id="agMail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@agencia.com.br" required maxlength="120" spellcheck="false" autocapitalize="off"></label>
       <p class="err" id="agErr" role="alert"></p>
       <button class="go" type="submit">Ver como trabalho <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
     </form>
@@ -1795,8 +1795,6 @@ fm.addEventListener('submit',e=>{ e.preventDefault();
   const now=Date.now(); let tries=0; try{tries=+sessionStorage.getItem('am-ag-n')||0;}catch(x){}
   if(fm.dataset.last && now-(+fm.dataset.last)<20000){ er.textContent='Calma, aguarde alguns segundos antes de enviar de novo.'; return; }
   if(tries>=5){ er.textContent='Muitas tentativas nesta visita. Chama direto no WhatsApp (11) 94948-5171.'; return; }
-  // armadilha para robôs: campo invisível preenchido ou envio rápido demais
-  if(document.getElementById('agHp').value || (fm.dataset.opened && now-(+fm.dataset.opened)<1500)){ er.textContent='Não foi possível enviar. Tente de novo.'; return; }
   // sanitização: tira caracteres de controle, sinais de código e espaços repetidos
   const clean=(v,max)=>String(v).normalize('NFKC').replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028\u2029]/g,'').replace(/[<>"'`{}\\]/g,'').replace(/\s+/g,' ').trim().slice(0,max);
   const n=clean(nm.value,80), m=clean(ml.value,120).toLowerCase(); nm.value=n; ml.value=m; let bad=null;
